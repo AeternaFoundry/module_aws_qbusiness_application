@@ -13,6 +13,10 @@ Optional:
         - attachments_control_mode (required)
     - encryption_configuration (block):
         - kms_key_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +32,11 @@ EOT
     encryption_configuration = optional(list(object({
       kms_key_id = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

@@ -21,5 +21,14 @@ resource "aws_qbusiness_application" "qbusiness_applications" {
       kms_key_id = encryption_configuration.value.kms_key_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
